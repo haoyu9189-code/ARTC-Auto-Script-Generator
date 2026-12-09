@@ -1,0 +1,12 @@
+#!/bin/bash
+#PBS -N fe_energy
+#PBS -P as_mae_kzhou
+#PBS -q qintel_wfly
+#PBS -l walltime=06:00:00
+#PBS -l select=1:ncpus=1:mem=8gb
+#PBS -j oe
+#PBS -o fe_energy.log
+module load abaqus/2023u4
+cd "$PBS_O_WORKDIR" || exit 1
+abaqus python energy_check.py energy_summary.csv ../uncrop_n1to5_20261102 ../uncrop_more_20261106 ../uncrop_bcc_20261109 ../crop_ref_20261105 ../crop_more_20261109 ../slider4_20261109 ../crop_ab_20261208 > energy_check.out 2>&1
+echo "done $(date)" >> energy_check.out
